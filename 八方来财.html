@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>励志玫瑰</title>
+
+<style type="text/css">
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    overflow: hidden;
+    height: 100vh;
+    position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255,255,255,0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 30%);
+    animation: float 15s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+#shusheng {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+    margin-top: 50px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: canvasFloat 6s ease-in-out infinite;
+    max-width: 100%;
+    height: auto;
+}
+
+@keyframes canvasFloat {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+#motivation-box {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4, #a1c4fd);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    z-index: 1000;
+    animation: fadeInUp 1s ease-out, pulse 2s infinite;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    max-width: 90%;
+    word-wrap: break-word;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 500;
+}
+
+.rose-petal {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 105, 180, 0.7);
+    border-radius: 50% 0;
+    pointer-events: none;
+    z-index: 400;
+}
+
+.title-text {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    animation: titleGlow 3s infinite alternate;
+    z-index: 200;
+    text-align: center;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+@keyframes titleGlow {
+    0% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+    100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 182, 193, 0.6); }
+}
+
+@media (max-width: 768px) {
+    .title-text {
+        font-size: 18px;
+        top: 10px;
+    }
+    
+    #motivation-box {
+        font-size: 14px;
+        padding: 12px 20px;
+        bottom: 15px;
+    }
+    
+    canvas {
+        margin-top: 30px;
+        width: 90%;
+        height: auto;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="title-text">狄总要上班挣钱</div>
+
+<div style="text-align: center">
+
+</div>
+
+<div id="shusheng">
+
+<canvas id="c"></canvas>
+
+<div id="motivation-box">加油，打工人！</div>
+
+<script>
+
+var b = document.body;
+
+var c = document.getElementsByTagName('canvas')[0];
+
+var a = c.getContext('2d');
+
+</script>
+
+<script>
+
+with(m=Math)C=cos,
+
+S=sin,
+
+P=pow,
+
+R=random;
+
+c.width=c.height=f=500;
+
+h=-250;
+
+function p(a,b,c){
+
+if(c>60)
+
+return[S(a*7)*(13+5/(.2+P(b*4,4)))-S(b)*50,b*f+50,625+C(a*7)*(13+5/(.2+P(b*4,4)))+b*400,a*1-b/2,a];A=a*2-1;
+
+B=b*2-1;
+
+if(A*A+B*B<1){
+
+if(c>37) {
+
+n=(j=c&1)?6:4;o=.5/(a+.01)+C(b*125)*3-a*300;w=b*h;
+
+return[o*C(n)+w*S(n)+j*610-390,o*S(n)-w*C(n)+550-j*350,1180+C(B+A)*99-j*300,.4-a*.1+P(1-B*B,-h*6)*.15-a*b*.4+C(a+b)/5+P(C((o*(a+1)+(B>0?w:-w))/25),30)*.1*(1-B*B),o/1e3+.7-o*w*3e-6]
+
+}
+
+if(c>32) {
+
+c=c*1.16-.15;o=a*45-20;w=b*b*h;z=o*S(c)+w*C(c)+620;
+
+return[o*C(c)-w*S(c),28+C(B*.5)*99-b*b*b*60-z/2-h,z,(b*b*.3+P((1-(A*A)),7)*.15+.3)*b,b*.7]
+
+}
+
+o=A*(2-b)*(80-c*2);
+
+w=99-C(A)*120-C(b)*(-h-c*4.9)+C(P(1-b,7))*50+c*2;
+
+z=o*S(c)+w*C(c)+700;
+
+return[o*C(c)-w*S(c),B*99-C(P(b, 7))*50-c/3-z/1.35+450,z,(1-b/1.2)*.9+a*.1, P((1-b),20)/4+.05]
+
+}
+
+}
+
+setInterval('for(i=0;i<1e4;i++)if(s=p(R(),R(),i%46/.74)){z=s[2];x=~~(s[0]*f/z-h);y=~~(s[1]*f/z-h);if(!m[q=y*f+x]|m[q]>z)m[q]=z,a.fillStyle="rgb("+~(s[3]*h)+","+~(s[4]*h)+","+~(s[3]*s[3]*-80)+")",a.fillRect(x,y,1,1)}',0)
+
+// 随机激励语录
+var motivations = [
+    "今天的努力，是为了明天更好的自己！",
+    "每一滴汗水，都是成功的积累！",
+    "坚持就是胜利，加油打工人！",
+    "困难只是垫脚石，勇敢跨过去！",
+    "相信自己，你一定可以做到！",
+    "每一次挑战，都是成长的机会！",
+    "梦想在前方，脚步不停歇！",
+    "奋斗的路上，你并不孤单！",
+    "用行动证明，用结果说话！",
+    "成功属于坚持不懈的人！",
+    "保持热爱，奔赴山海！",
+    "星光不负赶路人！",
+    "你的努力终将开花结果！",
+    "路虽远，行则将至！",
+    "心中有光，何惧路长！"
+];
+
+// 随机显示激励语录
+var randomMotivation = motivations[Math.floor(Math.random() * motivations.length)];
+document.getElementById('motivation-box').textContent = randomMotivation;
+
+// 创建飘浮粒子效果
+function createParticles() {
+    var particleCount = 30;
+    
+    for (var i = 0; i < particleCount; i++) {
+        setTimeout(function() {
+            var particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // 随机位置
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 'px';
+            
+            // 随机大小
+            var size = Math.random() * 6 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            document.body.appendChild(particle);
+            
+            // 动画
+            animateParticle(particle);
+        }, i * 150);
+    }
+}
+
+function animateParticle(particle) {
+    var posTop = parseFloat(particle.style.top);
+    var posLeft = parseFloat(particle.style.left);
+    var drift = (Math.random() - 0.5) * 2;
+    
+    function moveParticle() {
+        posTop -= 0.3 + Math.random() * 0.7;
+        posLeft += drift * 0.3;
+        
+        // 添加一些波动
+        posLeft += Math.sin(posTop / 20) * 0.2;
+        
+        particle.style.top = posTop + 'px';
+        particle.style.left = posLeft + 'px';
+        
+        // 淡出效果
+        var opacity = Math.max(0, 1 - (window.innerHeight - posTop) / window.innerHeight);
+        particle.style.opacity = opacity;
+        
+        if (posTop > -10 && opacity > 0) {
+            requestAnimationFrame(moveParticle);
+        } else {
+            particle.remove();
+        }
+    }
+    
+    moveParticle();
+}
+
+// 创建花瓣飘落效果
+function createRosePetals() {
+    var petalCount = 20;
+    
+    setInterval(function() {
+        var petal = document.createElement('div');
+        petal.className = 'rose-petal';
+        
+        // 随机位置
+        petal.style.left = Math.random() * window.innerWidth + 'px';
+        petal.style.top = -20 + 'px';
+        
+        // 随机旋转和大小
+        var rotation = Math.random() * 360;
+        var size = Math.random() * 10 + 5;
+        petal.style.width = size + 'px';
+        petal.style.height = size + 'px';
+        petal.style.transform = 'rotate(' + rotation + 'deg)';
+        
+        document.body.appendChild(petal);
+        
+        // 花瓣动画
+        animatePetal(petal);
+    }, 2000);
+}
+
+function animatePetal(petal) {
+    var posTop = parseFloat(petal.style.top);
+    var posLeft = parseFloat(petal.style.left);
+    var rotation = parseFloat(petal.style.transform.replace(/[^0-9.]/g, '')) || 0;
+    var drift = (Math.random() - 0.5) * 2;
+    var rotationSpeed = (Math.random() - 0.5) * 4;
+    
+    function movePetal() {
+        posTop += 0.3 + Math.random() * 0.7;
+        posLeft += drift * 0.2;
+        rotation += rotationSpeed * 0.3;
+        
+        // 添加摆动效果
+        posLeft += Math.sin(posTop / 15) * 0.3;
+        
+        petal.style.top = posTop + 'px';
+        petal.style.left = posLeft + 'px';
+        petal.style.transform = 'rotate(' + rotation + 'deg)';
+        
+        // 淡出效果
+        var opacity = Math.max(0, 1 - (window.innerHeight - posTop) / window.innerHeight);
+        petal.style.opacity = opacity;
+        
+        if (posTop < window.innerHeight + 20 && opacity > 0) {
+            requestAnimationFrame(movePetal);
+        } else {
+            petal.remove();
+        }
+    }
+    
+    movePetal();
+}
+
+// 初始化动画效果
+createParticles();
+createRosePetals();
+
+// 添加触摸跟随光点效果
+document.addEventListener('touchmove', function(e) {
+    e.preventDefault(); // 防止页面滚动
+    
+    var touch = e.touches[0];
+    var light = document.createElement('div');
+    light.className = 'particle';
+    light.style.left = touch.clientX + 'px';
+    light.style.top = touch.clientY + 'px';
+    light.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+    light.style.boxShadow = '0 0 10px 2px rgba(255, 182, 193, 0.8)';
+    document.body.appendChild(light);
+    
+    // 渐隐效果
+    setTimeout(function() {
+        light.style.transition = 'opacity 1s';
+        light.style.opacity = '0';
+        setTimeout(function() {
+            light.remove();
+        }, 1000);
+    }, 100);
+}, { passive: false });
+
+</script>
+
+</div>
+
+</body>
+
+</html>
